@@ -1,4 +1,4 @@
-// services/auth.service.js
+
 import jwt from 'jsonwebtoken';
 
 const VALID_USERS = [

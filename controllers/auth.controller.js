@@ -1,4 +1,4 @@
-// controllers/auth.controller.js
+
 import { authService } from '../services/auth.service.js';
 
 export const authController = {
@@ -15,12 +15,12 @@ export const authController = {
 
       const data = await authService.login(username, password);
       
-      // ✅ Respuesta con Bearer Token
+     
       res.json({ 
         status: 'success', 
         message: 'Autenticación exitosa', 
         data: {
-          token: data.token,  // ← El token JWT
+          token: data.token,  
           user: data.user
         }
       });

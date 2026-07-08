@@ -1,4 +1,4 @@
-// models/Product.js
+
 import { initializeApp } from 'firebase/app';
 import {
   getFirestore,
@@ -26,7 +26,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const PRODUCTS_COLLECTION = 'products';
 
-// ✅ Función auxiliar para eliminar campos undefined/null
+
 const cleanData = (obj) => {
   return Object.fromEntries(
     Object.entries(obj).filter(([_, value]) => value !== undefined && value !== null)
@@ -34,7 +34,7 @@ const cleanData = (obj) => {
 };
 
 export const Product = {
-  // Obtener todos los productos
+ 
   getAll: async () => {
     const snapshot = await getDocs(collection(db, PRODUCTS_COLLECTION));
     return snapshot.docs.map(doc => {
@@ -46,7 +46,7 @@ export const Product = {
     });
   },
 
-  // Obtener producto por ID
+  
   getById: async (id) => {
     const docRef = doc(db, PRODUCTS_COLLECTION, id);
     const docSnap = await getDoc(docRef);
@@ -54,13 +54,13 @@ export const Product = {
     return { id: docSnap.id, ...docSnap.data() };
   },
 
-  // ✅ Crear nuevo producto (CON FILTRADO DE UNDEFINED)
+  
   create: async (productData) => {
     if (!productData.title || !productData.price || !productData.category) {
       throw new Error('Faltan campos obligatorios: title, price, category');
     }
 
-    // 1. Crear objeto base con campos obligatorios
+    
     const docData = {
       title: productData.title,
       price: parseFloat(productData.price),
@@ -68,7 +68,7 @@ export const Product = {
       createdAt: new Date().toISOString()
     };
 
-    // 2. Agregar campos opcionales SOLO si están definidos
+    
     if (productData.description !== undefined && productData.description !== null) {
       docData.description = productData.description;
     }
@@ -76,15 +76,14 @@ export const Product = {
       docData.image = productData.image;
     }
 
-    // 3. DEBUG: Ver en consola qué se envía a Firestore
+    
     console.log('📦 Datos enviados a Firestore:', docData);
 
-    // 4. Guardar en Firestore
     const docRef = await addDoc(collection(db, PRODUCTS_COLLECTION), docData);
     return { id: docRef.id, ...docData };
   },
 
-  // Eliminar producto
+  
   delete: async (id) => {
     await deleteDoc(doc(db, PRODUCTS_COLLECTION, id));
     return { message: 'Producto eliminado', id };

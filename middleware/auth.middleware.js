@@ -1,10 +1,9 @@
-// middleware/auth.middleware.js
+
 import jwt from 'jsonwebtoken';
 
 export const authenticateToken = (req, res, next) => {
-  // Obtener el token del header Authorization
   const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1]; // Formato: "Bearer TOKEN"
+  const token = authHeader && authHeader.split(' ')[1]; 
 
   if (!token) {
     return res.status(401).json({ 
@@ -14,12 +13,12 @@ export const authenticateToken = (req, res, next) => {
   }
 
   try {
-    // Verificar el token
+    
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secreto-temporal-para-desarrollo');
     
-    // Adjuntar la información del usuario a la petición
+    
     req.user = decoded;
-    next(); // Continuar con la ruta protegida
+    next(); 
   } catch (error) {
     if (error.name === 'TokenExpiredError') {
       return res.status(401).json({ status: 'error', message: 'Token expirado. Inicia sesión nuevamente.' });

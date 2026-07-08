@@ -1,8 +1,8 @@
-// controllers/products.controller.js
+
 import { productsService } from '../services/products.service.js';
 
 export const productsController = {
-  // GET /api/products
+  
   getAll: async (req, res) => {
     try {
       const data = await productsService.getAll();
@@ -12,7 +12,7 @@ export const productsController = {
     }
   },
 
-  // GET /api/products/:id
+  
   getById: async (req, res) => {
     try {
       const { id } = req.params;
@@ -23,7 +23,7 @@ export const productsController = {
     }
   },
 
-  // ✅ POST /api/products/create (CON SANITIZACIÓN DE UNDEFINED)
+  
   create: async (req, res) => {
     try {
       const { title, price, category, description, image } = req.body;
@@ -32,7 +32,7 @@ export const productsController = {
         return res.status(400).json({ status: 'error', message: 'Faltan campos obligatorios: title, price, category' });
       }
 
-      // 🛡️ Crear objeto SOLO con valores definidos (elimina undefined automáticamente)
+      
       const productData = {
         title,
         price: parseFloat(price),
@@ -48,7 +48,7 @@ export const productsController = {
     }
   },
 
-  // DELETE /api/products/:id
+  
   delete: async (req, res) => {
     try {
       const { id } = req.params;
